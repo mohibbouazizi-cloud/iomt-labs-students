@@ -97,8 +97,8 @@ SPECTRAL_BANDS = [(0.0, 2.0), (2.0, 5.0), (5.0, 10.0), (10.0, 25.0)]
 # One entry per constant: its source, or "assumption: ..." and where it is checked (check_fork).
 CONFIG_SOURCES = {
     "TARGET_HZ": "course choice: common rate of phone and watch after resampling (Lab 2)",
-    "WINDOW_SIZE": "course choice: 1 s windows (Lab 2)",
-    "WINDOW_SHIFT": "course choice: 50 % overlap (Lab 2)",
+    "WINDOW_SIZE": "assumption: 2.56 s to match Camps et al. (2018); verify in Step 3",
+    "WINDOW_SHIFT": "assumption: 50% overlap; verify in Step 3",
     "SENSOR_CHANNELS": "accelerometer and gyroscope of the dataset (Matey-Sanz et al., Data in Brief 51, 2023)",
     "FULL_SCALE": "full scale declared by the sensors of the two devices (Lab 1)",
     "CHANNEL_SCALE": "which full scale each channel uses: acc for x/y/z_acc, gyro for x/y/z_gyro",
