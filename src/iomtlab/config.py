@@ -29,22 +29,32 @@ TUG_RESULTS_DIR = Path(os.environ.get("IOMTLAB_TUG_DIR",
                                       REPO_ROOT / "data" / "tug-results"))
 
 # --- signal pipeline --------------------------------------------------------
-TARGET_HZ = 50.0
-WINDOW_SIZE = 50   # 1 s
-WINDOW_SHIFT = 25  # 50 % overlap
+TARGET_HZ = 100.0
+WINDOW_SIZE = 256   # 2.56 s at 100 Hz; provisional, verify in Step 3
+WINDOW_SHIFT = 128  # 50 % overlap
 
-SENSOR_CHANNELS = ["x_acc", "y_acc", "z_acc", "x_gyro", "y_gyro", "z_gyro"]
+SENSOR_CHANNELS = [
+    "LowerBack_Acc_X", "LowerBack_Acc_Y", "LowerBack_Acc_Z",
+    "LowerBack_Gyr_X", "LowerBack_Gyr_Y", "LowerBack_Gyr_Z",
+    "LowerBack_Mag_X", "LowerBack_Mag_Y", "LowerBack_Mag_Z",
+]
 N_CHANNELS = len(SENSOR_CHANNELS)
 
 # Full scale per device [m/s², rad/s], from the sensor datasheets: int16 samples of Lab 1, the "full scale"
 # input of Lab 4. In a project FULL_SCALE = None is enough (scaling="standard" needs no full scale).
-FULL_SCALE = {
-    "sp": {"acc": 78.45317840576172, "gyro": 17.45274543762207},
-    "sw": {"acc": 78.4532, "gyro": 34.906586},
-}
+FULL_SCALE = None
+
 
 # --- labels -----------------------------------------------------------------
-LABEL_NAMES = ["SEATED", "STANDING_UP", "WALKING", "TURNING", "SITTING_DOWN"]
+LABEL_NAMES = [
+    "Walk",
+    "Turn",
+    "Standing",
+    "Sitting",
+    "SitToStand",
+    "TurnToSit",
+    "FoG",
+]
 LABEL_MAP = {name: i for i, name in enumerate(LABEL_NAMES)}
 N_CLASSES = len(LABEL_NAMES)
 
@@ -77,8 +87,8 @@ CHANNEL_UNITS = ["m/s²", "m/s²", "m/s²", "rad/s", "rad/s", "rad/s"]
 CHANNEL_SHORT = ["ax", "ay", "az", "gx", "gy", "gz"]   # feature names: mean_ax, ...
 SAMPLE_BITS = 16                                # bits of a raw sample on the node
 # three-axis sensors, as channel indices: norm features, rotate augmentation; [] if none
-TRIADS = [(0, 1, 2), (3, 4, 5)]
-TRIAD_NAMES = ["a", "w"]                        # mean_anorm, mean_wnorm, ...
+TRIADS = [(0, 1, 2), (3, 4, 5), (6, 7, 8)]
+TRIAD_NAMES = ["a", "w", "m"]                        # mean_anorm, mean_wnorm, ...
 CLASS_SHORT = ["seduto", "si alza", "cammina", "gira", "si siede"]   # figures
 # Hz, below TARGET_HZ / 2 (features.spectral)
 SPECTRAL_BANDS = [(0.0, 2.0), (2.0, 5.0), (5.0, 10.0), (10.0, 25.0)]
